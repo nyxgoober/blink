@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22)
+project(blink CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(discord_partner_sdk REQUIRED CONFIG)
+add_library(blink SHARED blink.cpp)
+target_compile_definitions(blink PRIVATE APPLICATION_ID=${APPLICATION_ID}ULL)
+target_link_libraries(blink discord_partner_sdk::discord_partner_sdk log)

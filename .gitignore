@@ -1,0 +1,10 @@
+# Discord's SDK: download it yourself, don't commit it
+android/app/libs/*.aar
+
+.gradle/
+.cxx/
+build/
+local.properties
+.idea/
+*.apk
+*.log
