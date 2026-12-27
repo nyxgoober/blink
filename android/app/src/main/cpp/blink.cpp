@@ -1,5 +1,9 @@
 #define DISCORDPP_IMPLEMENTATION
+#if __has_include(<discord_partner_sdk/discordpp.h>)
 #include <discord_partner_sdk/discordpp.h>
+#else
+#include <discordpp.h>
+#endif
 #include <android/log.h>
 #include <jni.h>
 #include <memory>
