@@ -55,6 +55,7 @@ export default Plugin.define({
       try {
         const info = await ctx.session.get({ sessionID: id })
         get(id).title = info.title || "OpenCode"
+        if (info.tokens) get(id).tokens = count(info.tokens)
       } catch {}
     }
 
@@ -78,7 +79,7 @@ export default Plugin.define({
           s.busySince = undefined
           if (type.endsWith("failed")) { current = id; showError(); continue }
         } else if (type === "session.step.ended" || type === "session.step.failed") {
-          get(id).tokens += count(data.tokens)
+          // the total comes from the session record in refreshTitle
         } else if (type !== "session.renamed") continue
         await refreshTitle(id)
         await send()

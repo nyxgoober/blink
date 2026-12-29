@@ -28,7 +28,7 @@ Java_dev_blink_Rpc_update(JNIEnv *env, jobject, jstring details, jstring state,
     }
     discordpp::Activity activity;
     activity.SetType(discordpp::ActivityTypes::Playing);
-    activity.SetName("Blink");
+    activity.SetName("OpenCode");
     activity.SetDetails(str(env, details));
     activity.SetState(str(env, state));
 
